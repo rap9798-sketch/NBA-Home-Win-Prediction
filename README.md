@@ -33,7 +33,7 @@ Code lives in `src/`; the analysis and narrative live in the notebooks, which im
 
 ## 1. Introduction
 
-An NBA game is a noisy contest between two teams, and the home team wins about 59% of the time. The task here is **binary classification**: predict `home_win` for each regular-season game from 2000-01 to 2022-23 (26,335 games) using only what is known before tip-off.
+An NBA game is a match between two teams, usually the home team wins about 59% of the time. My task is **binary classification**: to predict `home_win` for each regular-season game from the 2000-01 season to the 2022-23 season (26,335 games) using only what is known before tip-off.
 
 Two design decisions matter more than the choice of algorithm:
 
