@@ -37,13 +37,9 @@ Two teams play in an NBA game, around 59% of games are won by the home team. The
 
 Two design decisions matter more than the choice of algorithm:
 
-1, **No future information**
+1. **No future information**- All features are based on past team information: rolling averages are shifted by one game and Elo scores are stored prior to being updated. Therefore, a game’s box score does not influence predictions for that game.
 
-All features are based on past team information: rolling averages are shifted by one game and Elo scores are stored prior to being updated. Therefore, a game’s box score does not influence predictions for that game.
-
-2. **Sequential division**
-   
-Models are trained on 2000-01 to 2013-14 seasons, then optimised from 2014-15 to 2016/-7 seasons with one set of models being assessed for 2017/18 to 2022/23 seasons. With a random division models could use information from games occurring after those on which they are assessed, which is not allowed here.
+2. **Sequential division**- Models are trained on 2000-01 to 2013-14 seasons, then optimised from 2014-15 to 2016/-7 seasons with one set of models being assessed for 2017/18 to 2022/23 seasons. With a random division models could use information from games occurring after those on which they are assessed, which is not allowed here.
 
 
 **Summary of findings**
