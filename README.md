@@ -52,10 +52,11 @@ Two design decisions matter more than the choice of algorithm:
 | Gradient boosting | 64.6% | 0.690 | 0.631 |
 | KNN (weakest) | 63.4% | 0.679 | 0.637 |
 
-- A single Elo rating gets almost all the way there; the best model improves on it by at most about one point (95% bootstrap interval for the accuracy gain: +0.04 to +1.1 points).
-- Complex models (bagging, random forest, AdaBoost, gradient boosting) did **not** beat logistic regression.
-- Extra features from `other_stats.csv` (paint, fast-break and second-chance points) added nothing.
-- The data contained a real quality problem (swapped home/away labels in `line_score.csv`) that we detected and fixed.
+- A single Elo score comes close to achieving good results, the best model only improves on this by up to around 1 point (95% bootstrapped interval for improvement: +0.04 to +1.1).
+- More complex models (bagging, random forest, AdaBoost and gradient boosting) did not outperform logistic regression.
+- Additional variables from `other_stats.csv` (shots from the paint, fast breaks and second chance points) made no contribution.
+There was a genuine issue in the data: home and away were labelled incorrectly in `line_score.csv`, which was corrected and fixed.
+
 
 ## 2. Data description
 
