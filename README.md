@@ -1,6 +1,6 @@
 # Predicting NBA Home Wins Before Tip-Off
 
-**Final project: predictive modeling** · Author: _[your name]_ · Course: Data Bootcamp, Fall 2026
+**Final project: predictive modeling** · Author: Ronit Patil · Course: Data Bootcamp, Fall 2026
 
 > **Question:** Using only information available before a game starts, can we predict whether the home team wins an NBA regular-season game, and how much do complex models add over a simple team-strength rating?
 >
