@@ -33,12 +33,15 @@ Code lives in `src/`; the analysis and narrative live in the notebooks, which im
 
 ## 1. Introduction
 
-An NBA game is a match between two teams, usually the home team wins about 59% of the time. My task is **binary classification**: to predict `home_win` for each regular-season game from the 2000-01 season to the 2022-23 season (26,335 games) using only what is known before tip-off.
+Two teams play in an NBA game, around 59% of games are won by the home team. The task of this project is to predict whether or not the home team will win `home_win` for every game in the regular season from 2000-01 to 2022-23, featuring 26,335 games, using information only prior to tip-off.
 
 Two design decisions matter more than the choice of algorithm:
 
-1. **No information from the future.** Every feature is built from a team's *previous* games (rolling averages are shifted by one game; Elo ratings are recorded before they are updated), so a game's own box score never leaks into its own prediction.
-2. **A chronological split.** Models are trained on 2000-01 to 2013-14, tuned on 2014-15 to 2016-17, and scored once on 2017-18 to 2022-23. A random split would let models learn from games played after the ones they are tested on.
+1, **No future information**
+All features are based on past team information: rolling averages are shifted by one game and Elo scores are stored prior to being updated. Therefore, a game’s box score does not influence predictions for that game.
+2. **Sequential division**
+Models are trained on 2000-01 to 2013-14 seasons, then optimised from 2014-15 to 2016/-7 seasons with one set of models being assessed for 2017/18 to 2022/23 seasons. With a random division models could use information from games occurring after those on which they are assessed, which is not allowed here.
+
 
 **Summary of findings**
 
