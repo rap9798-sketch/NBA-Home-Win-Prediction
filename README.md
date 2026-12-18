@@ -60,7 +60,7 @@ There was a genuine issue in the data: home and away were labelled incorrectly i
 
 ## 2. Data description
 
-**Source:** Kaggle dataset **"NBA Database"** (official NBA statistics compiled into CSV/SQLite files). _[Add the dataset URL and author here before submitting.]_ Four files are used:
+**Source:** Kaggle dataset "NBA Database" (official NBA statistics compiled into CSV/SQLite files). https://www.kaggle.com/datasets/wyattowalsh/basketball Four files are used:
 
 | File | One row = | Used for |
 |---|---|---|
@@ -92,13 +92,17 @@ There was a genuine issue in the data: home and away were labelled incorrectly i
 
 ## 3. Models and methods
 
-**Features** (all *home minus away* unless noted): pre-game Elo difference (margin-of-victory adjusted, 100-point home bonus, 75% carry-over between seasons); season-to-date win percentage; last-10-game win percentage, scoring margin, points for and against, FG%, 3P%, FT%, rebounds, assists, turnovers, steals, blocks; rest days and back-to-back flags for each team; games played this season. That is 20 core features, plus 3 extended features from `other_stats.csv` tested separately.
+- **Features (all home minus away unless noted):**
+Pre-game (adjusted for margin of victory) Elo differential with 100 point home advantage and 75% seasonal transfer, current season win proportion and 10-game win proportion as well as points for and against, field goal, three-point and free-throw percentages. Rebounds, assists, turnovers, steals and blocks are also included. For both teams we provide information about days since the last game and consecutive games. Finally, the number of games played this season is provided. Altogether there are 20 features and a further 3 features from `other_stats.csv` that were analysed separately.
 
-**Models** (all from the course): majority-class baseline, Elo-only logistic regression, logistic regression, K-nearest neighbors, decision tree, bagging, random forest, AdaBoost, gradient boosting. Each is wrapped in a scikit-learn `Pipeline` (median imputation, scaling where relevant).
+- **Models (all from the course):**
+A range of models were used: majority class, Elo-based logistic regression, logistic regression, K-nearest neighbour, decision tree, bagged and random forests, and both AdaBoost and gradient boosted models. All models were embedded within scikit-learn pipelines which perform median imputation and standardization where appropriate.
 
-**Tuning:** one or two hyper-parameters per family, chosen by **validation log loss** (a proper scoring rule suited to probability forecasts of a roughly 58/42 outcome). Selected models were refit on train + validation and scored **once** on the test seasons.
+- **Optimisation:**
+For each model type one or two model-specific parameters were optimised using a validation set to minimize log-loss, an appropriate ‘proper’ scoring function for predicting a ~58/42 class probability. Optimized models were then re-trained using both training and validation data and evaluated on test season(s).
 
-**Metrics:** accuracy, ROC-AUC, log loss, Brier score, and cumulative gain / lift at 20% (as in the churn lab), plus calibration curves, a paired bootstrap for model differences, permutation importance, and error analysis by season and by confidence.
+- **Evaluation:**
+Accuracy, ROC AUC and log-loss were used along with the Brier score. Further, 20% cumulative gains and lifts, as in the churn analysis, were computed. Model comparison was undertaken using a paired bootstrap approach. Permutation importance was also analyzed and error was explored by season and level of confidence.
 
 | Split | Seasons | Games | Home win rate |
 |---|---|---|---|
@@ -141,18 +145,17 @@ There was a genuine issue in the data: home and away were labelled incorrectly i
 
 ## 5. Conclusion and next steps
 
-**Conclusion.** Pre-game information supports a modest but real prediction advantage in the NBA: about 64% to 65% accuracy against 56.6% for the naive rule. The ceiling appears to be set by the information in the features (and the inherent randomness of single games), not by the algorithm; a well-built Elo rating captures nearly everything the more elaborate models find.
+**Conclusion:**
+Pre-game data provides a modest but realistic predictive benefit in the NBA: around 64-65% compared to 56.6% for the naive rule. Rather than being restricted by any particular prediction method, performance seems to be limited by the information provided and the random variation associated with individual games. A well-defined Elo model effectively accounts for all the information identified by the more complex models.
 
-**Limitations**
-
-- Elo parameters (K=20, 100-point home bonus, 75% carry-over) were set by convention and not tuned.
-- No player-level data (injuries, lineups, rest of stars).
-- A single chronological split; 2012-13 is missing and `other_stats` is incomplete.
-- Home advantage drifts over time, so older training data is imperfect for recent games.
+**Limitations:**
+- Elo (K=20, 100 point home advantage and 75% persistence) was defined arbitrarily and was not optimised.
+- No player specific information (such as injuries and starting line-ups and key players’ availability).
+- Only one data partition and both 2012-13 and `other_stats` are not fully provided.
+- Furthermore, historical home advantages change. So older data is not ideal for predicting modern games.
 - Results are associations, not causal claims.
 
-**Next steps**
-
+**Next Steps:**
 1. Add injury and lineup availability, the most likely source of real improvement.
 2. Tune Elo parameters on the validation seasons and add a time-varying home-advantage term.
 3. Use rolling-origin (season-by-season) cross-validation to confirm results do not depend on one split.
